@@ -233,7 +233,8 @@ function frame(){
   coreMat.emissiveIntensity=0.9+lvl*3.2;
   tmp.copy(cA).lerp(cB,Math.min(1,.35+mid*1.2+Math.sin(T*.2)*.2));coreMat.emissive.copy(tmp);
   halo.material.opacity=0.07+lvl*0.3;halo.scale.setScalar(1+lvl*.8);
-  glass.attenuationColor.copy(tmp);
+  if(glass.attenuationColor&&glass.attenuationColor.copy)glass.attenuationColor.copy(tmp);
+  else if(glass.attenuationTint&&glass.attenuationTint.copy)glass.attenuationTint.copy(tmp);
   rings.forEach((g,i)=>{const d=g.userData;g.rotation.set(d.tilt+Math.sin(T*.2+d.ph)*.25+lvl*.08*(i+1),T*d.sp*(1+lvl*1.5)+d.ph,Math.sin(T*.15+d.ph)*.3)});
 
   // mirrored hero beneath the water
