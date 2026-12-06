@@ -40,7 +40,7 @@ const nc=document.createElement('canvas');nc.width=nc.height=256;const nx=nc.get
 for(let i=0;i<id.data.length;i+=4){const v=120+Math.random()*100;id.data[i]=id.data[i+1]=id.data[i+2]=v;id.data[i+3]=255}
 nx.putImageData(id,0,0);const bump=new THREE.CanvasTexture(nc);bump.wrapS=bump.wrapT=THREE.RepeatWrapping;bump.repeat.set(5,5);
 const M=(c,r,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:r},o));
-const skin=new THREE.MeshPhysicalMaterial({color:0x9c6a4f,roughness:.55,bumpMap:bump,bumpScale:.6,sheen:1,sheenColor:new THREE.Color(0xc98a68)});
+const skin=new THREE.MeshPhysicalMaterial({color:0x9c6a4f,roughness:.55,bumpMap:bump,bumpScale:.6});
 const hairM=M(0x120a07,.7),beardM=M(0x0f0806,.75),lipM=M(0x7a3f35,.45);
 // background
 const bg=new THREE.Mesh(new THREE.PlaneGeometry(14,14),M(0xd9a08f,.9));bg.position.z=-2.5;bg.receiveShadow=true;S.add(bg);
